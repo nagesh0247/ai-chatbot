@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-[#0b0f19] text-[#f8fafc] antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Custom Scrollbar for sleek dark styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Custom CSS for markdown inside chat bubbles */
+.prose-custom {
+  @apply text-[14.5px] leading-relaxed text-slate-200;
+}
+
+.prose-custom p {
+  @apply mb-4 last:mb-0;
+}
+
+.prose-custom h1, .prose-custom h2, .prose-custom h3, .prose-custom h4 {
+  @apply font-semibold text-slate-50 mt-5 mb-2 first:mt-0;
+}
+
+.prose-custom h1 { @apply text-lg; }
+.prose-custom h2 { @apply text-base; }
+.prose-custom h3 { @apply text-[15px]; }
+
+.prose-custom ul, .prose-custom ol {
+  @apply pl-5 mb-4 list-outside;
+}
+
+.prose-custom ul { @apply list-disc; }
+.prose-custom ol { @apply list-decimal; }
+
+.prose-custom li { @apply mb-1.5 last:mb-0; }
+
+/* Inline code styling */
+.prose-custom :not(pre) > code {
+  @apply bg-slate-800 text-pink-400 px-1.5 py-0.5 rounded font-mono text-[13px] font-semibold;
+}
+
+/* Code block styles */
+.prose-custom pre {
+  @apply bg-slate-900 border border-slate-800 rounded-lg overflow-hidden my-4 font-mono text-[13.5px] shadow-lg relative;
+}
+
+.prose-custom pre code {
+  @apply bg-transparent text-slate-100 p-4 rounded-none font-mono block overflow-x-auto;
+}
+
+.prose-custom a {
+  @apply text-indigo-400 hover:text-indigo-300 transition-colors underline decoration-dotted;
+}
+
+.prose-custom blockquote {
+  @apply border-l-4 border-slate-700 pl-4 italic my-4 text-slate-400;
+}
+
+/* Skeleton animation loader */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite linear;
+}
